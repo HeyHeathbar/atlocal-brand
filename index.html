@@ -13,6 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/atlocal.css">
+  <link rel="stylesheet" href="/deepspace/atlocal-deepspace.css">
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--al-cloud); color: var(--al-plum); font-family: var(--al-font-sans); font-weight: var(--al-weight-medium); line-height: var(--al-leading-normal); }
@@ -51,6 +52,10 @@
     @media (prefers-reduced-motion: reduce) { .rot > span { transition: none; } }
     ul { padding-left: var(--al-space-5); }
     footer { margin-top: var(--al-space-12); font-size: var(--al-text-sm); }
+    .space { border-radius: var(--al-radius-lg); padding: var(--al-space-12) var(--al-space-8); min-height: 16rem; display: flex; flex-direction: column; justify-content: center; margin-bottom: var(--al-space-4); }
+    .space .eyebrow { color: var(--al-white); margin: 0 0 var(--al-space-3); }
+    .space .tagline { font-size: var(--al-text-4xl); line-height: var(--al-leading-tight); margin: 0; color: var(--al-white); }
+    .space .tagline em { color: var(--al-coral); }
   </style>
 </head>
 <body>
@@ -106,6 +111,13 @@
   </div>
   <p><strong>Plum</strong> is dark backgrounds and text. <strong>Royal</strong> is everyday buttons and links. <strong>Ruby</strong> is the logo, an accent word, and one signature button on a page. <strong>Coral</strong> is for accents on Plum only. <strong>Cloud</strong> and <strong>White</strong> are the light backgrounds.</p>
 
+  <h2>Deep space ground</h2>
+  <div class="space al-deepspace">
+    <p class="eyebrow">Marketing hero bands only</p>
+    <p class="tagline">Your <em>Story</em> Amplified</p>
+  </div>
+  <p>A purple and black space background for the hero band of a marketing page: Royal clouds with a little Ruby and Coral, and stars floating slowly toward you. It is the one approved use of gradients and motion. <a href="/deepspace/">See it full size and how to use it →</a></p>
+
   <h2>Type</h2>
   <p><strong style="font-weight: 800">Plus Jakarta Sans.</strong> ExtraBold for headlines, <span style="font-weight: 600">SemiBold for labels</span>, Medium for body copy.</p>
   <p class="eyebrow">Labels look like this</p>
@@ -130,10 +142,12 @@
     <li><a href="/START_HERE.md">START_HERE.md</a>: the rules</li>
     <li><a href="/tokens.json">tokens.json</a>: every value, machine-readable</li>
     <li><a href="/atlocal.css">atlocal.css</a>: CSS custom properties</li>
+    <li><a href="/deepspace/">deepspace/</a>: the Deep space ground for marketing hero bands</li>
   </ul>
 
   <footer>Source: <a href="https://github.com/HeyHeathbar/atlocal-brand">github.com/HeyHeathbar/atlocal-brand</a></footer>
 </main>
+<script src="/deepspace/atlocal-deepspace.js" defer></script>
 <script>
   (function () {
     var words = document.querySelectorAll('#rot > span');

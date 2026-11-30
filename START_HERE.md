@@ -12,7 +12,7 @@ This is the source of truth for every atLocal-branded deliverable: presentations
 - Canonical URL: https://brand.atlocal.ai/START_HERE.md
 - Source repo: https://github.com/HeyHeathbar/atlocal-brand
 - Brand board (the brand at a glance, for people; this file stays the rules): https://brand.atlocal.ai/board/
-- Last updated: 2026-10-10 (one-color white logo approved on Ruby and Royal; brand board at /board/; color roles: where Plum, Royal, Ruby and Coral go; how to write atLocal; master tagline is Your Story Amplified, no periods; studio lockups use market codes; brand v2: the at[local] identity; it replaces the earlier @ logo, palette and fonts)
+- Last updated: 2026-11-30 (Deep space ground approved for marketing hero bands; one-color white logo approved on Ruby and Royal; brand board at /board/; color roles: where Plum, Royal, Ruby and Coral go; how to write atLocal; master tagline is Your Story Amplified, no periods; studio lockups use market codes; brand v2: the at[local] identity; it replaces the earlier @ logo, palette and fonts)
 
 ## Name
 
@@ -84,9 +84,46 @@ Where each color goes, on every surface:
 - **Software** (atlocal.ai back office and client spaces) is a quiet tool: no Ruby buttons at all. There Ruby is the logo and a large accent word on branded moments such as sign-in.
 - **Contrast, so the rules above are not guesswork:** white on Plum 16.5:1, white on Royal 10.6:1, Coral on Plum 6.7:1, white on Ruby 4.0:1, Coral on White 2.5:1. Body-size text needs 4.5:1.
 - Use only these colors. No tints, shades, gradients, or extra accent colors unless Heath approves them.
+- **Approved exception, marketing hero bands only:** the [Deep space ground](#deep-space-ground) uses gradients, motion and one extra base value. It is defined below and ships as files. Don't take it as permission for gradients anywhere else.
 - **Approved exception, software only:** a working tool needs a muted text color, borders, hover backgrounds and green / amber / red status colors. Heath approved a short list for the back office; it lives in that codebase's `tokens/back-office.css`. Don't use those values on marketing, print, slides or social, and don't add to them without asking Heath.
 
 Machine-readable: https://brand.atlocal.ai/tokens.json · CSS: https://brand.atlocal.ai/atlocal.css
+
+## Deep space ground
+
+A purple and black space background: soft Royal clouds with a little Ruby and Coral, and stars floating slowly toward the viewer. Approved by Heath on 2026-11-30 for atlocal.ai. See it at https://brand.atlocal.ai/deepspace/
+
+**Use the files. Don't rebuild it, restyle it or describe it to an image model.**
+
+| File | What it is |
+|---|---|
+| [atlocal-deepspace.css](https://brand.atlocal.ai/deepspace/atlocal-deepspace.css) | The ground and the clouds |
+| [atlocal-deepspace.js](https://brand.atlocal.ai/deepspace/atlocal-deepspace.js) | The stars |
+
+Load both, then put `class="al-deepspace"` on the hero band. Copy the files into a project unchanged, the way `atlocal.css` is copied.
+
+Where it goes:
+
+- The **hero band of a marketing web page**. One per page.
+- Not in software (the back office and client spaces stay quiet), and not behind long passages of text.
+- Print, slides, documents and social are **not approved yet**: there is no still-image version. Ask Heath.
+
+What it is made of, so nobody has to guess:
+
+| Part | Value |
+|---|---|
+| Base | Night `#0A0520`. It exists only as the base of this ground. It is not a seventh brand color: never use it as a flat fill, a text color or a border. |
+| Clouds | Royal at full strength, plus Ruby at no more than 28% and Coral at no more than 14%, blurred. No other hues. |
+| Stars | White, Cloud and a few Coral. |
+| Motion | Slow, like floating. A star takes about 35 seconds to arrive, and the clouds take 50 seconds to drift. Don't speed it up. Visitors who ask for reduced motion get a still starfield. |
+
+What goes on top of it:
+
+- Headlines in White, ExtraBold. One accent word may be Coral.
+- Small labels and body copy in White (body copy may be White at 74%). **Coral is for large accent words only here**: over a Royal cloud it is 4.3:1, which is not enough for small text.
+- The Dark logo or the one-color white logo.
+- White cards may sit on it, and everything on a White card follows the normal rules.
+- A button placed directly on this ground is not defined yet, the same as on Plum. Put buttons on a White card, or ask Heath.
 
 ## Typography
 
@@ -173,7 +210,8 @@ The brand does not define these yet. **Ask Heath. Do not invent them**, and don'
 - Type sizes and hierarchy for documents and slides. (`atlocal.css` has a web type scale for the websites. It is not a document standard.)
 - Print values (Pantone, CMYK) for the colors
 - Photography and image treatment: **TBD**
-- Icons and graphic elements beyond the pin
+- Icons and graphic elements beyond the pin and the [Deep space ground](#deep-space-ground)
+- A still-image version of the Deep space ground for print, slides, documents and social
 - Voice and tone beyond the tagline and supporting line
 - Presentation layouts: a Slides master is coming (see the Google Drive "atLocal Brand System" folder when it exists)
 

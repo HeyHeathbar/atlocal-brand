@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deep space ground · atLocal Brand System</title>
+  <meta name="description" content="The atLocal Deep space ground: a purple and black space background for the hero band of a marketing page. Rules are in /START_HERE.md.">
+  <link rel="icon" href="/icon/atlocal-app-icon-plum.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/atlocal.css">
+  <link rel="stylesheet" href="/deepspace/atlocal-deepspace.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--al-cloud); color: var(--al-plum); font-family: var(--al-font-sans); font-weight: var(--al-weight-medium); line-height: var(--al-leading-normal); }
+    main { max-width: 70rem; margin: 0 auto; padding: var(--al-space-8) var(--al-space-4) var(--al-space-16); }
+    a { color: var(--al-royal); }
+    .hero { border-radius: var(--al-radius-lg); padding: var(--al-space-16) var(--al-space-8); min-height: 30rem; display: flex; flex-direction: column; justify-content: center; gap: var(--al-space-6); }
+    .hero img { width: 12rem; height: auto; }
+    .label { font-weight: var(--al-weight-semibold); font-size: var(--al-text-xs); letter-spacing: var(--al-tracking-caps); text-transform: uppercase; margin: 0; }
+    .hero h1 { margin: 0; font-weight: var(--al-weight-extrabold); font-size: clamp(2.25rem, 6vw, 3.5rem); line-height: 1.1; letter-spacing: -0.035em; max-width: 14em; }
+    .hero h1 em { font-style: normal; color: var(--al-coral); }
+    .hero p.body { margin: 0; font-size: var(--al-text-lg); color: rgb(255 255 255 / 0.74); max-width: 32rem; }
+    h2 { font-weight: var(--al-weight-extrabold); font-size: var(--al-text-xl); letter-spacing: -0.02em; margin: var(--al-space-12) 0 var(--al-space-4); }
+    p, li { max-width: 42rem; }
+    pre { background: var(--al-white); border-radius: var(--al-radius-md); padding: var(--al-space-4); overflow-x: auto; box-shadow: var(--al-shadow-sm); font-size: var(--al-text-sm); }
+  </style>
+</head>
+<body>
+<main>
+  <p><a href="/">← Brand System</a></p>
+
+  <section class="hero al-deepspace">
+    <img src="/logo/atlocal-logo-dark.svg" alt="atLocal">
+    <p class="label">Deep space ground</p>
+    <h1>Your <em>Story</em> Amplified</h1>
+    <p class="body">We help the right people find you, understand what makes you different, and take action.</p>
+  </section>
+
+  <h2>What it is</h2>
+  <p>A purple and black space ground for the hero band of a marketing web page: soft Royal clouds with a little Ruby and Coral, and stars floating slowly toward you. It is the brand's one approved use of gradients and motion.</p>
+  <p>The rules are in <a href="/START_HERE.md">START_HERE.md</a> under "Deep space ground". Read them before using it.</p>
+
+  <h2>How to use it</h2>
+  <pre><code>&lt;link rel="stylesheet" href="https://brand.atlocal.ai/atlocal.css"&gt;
+&lt;link rel="stylesheet" href="https://brand.atlocal.ai/deepspace/atlocal-deepspace.css"&gt;
+
+&lt;section class="al-deepspace"&gt; ...your hero... &lt;/section&gt;
+
+&lt;script src="https://brand.atlocal.ai/deepspace/atlocal-deepspace.js" defer&gt;&lt;/script&gt;</code></pre>
+  <p>Copy the two files into your project unchanged, the same way <code>atlocal.css</code> is copied. Visitors who ask for reduced motion see a still starfield.</p>
+
+  <h2>Files</h2>
+  <ul>
+    <li><a href="/deepspace/atlocal-deepspace.css">atlocal-deepspace.css</a>: the ground and the clouds</li>
+    <li><a href="/deepspace/atlocal-deepspace.js">atlocal-deepspace.js</a>: the stars</li>
+  </ul>
+</main>
+<script src="/deepspace/atlocal-deepspace.js" defer></script>
+</body>
+</html>
