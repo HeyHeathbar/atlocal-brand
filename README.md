@@ -11,6 +11,7 @@ This repo is the single source of truth for atLocal brand files that people and 
 | `tokens.json` | Generated from `atlocal.css` |
 | `logo/`, `symbol/`, `icon/`, `studio/` | Official logo, pin, app icon and studio lockup files, SVG + transparent PNG (4×) |
 | `fonts/` | Plus Jakarta Sans (SIL Open Font License) |
+| `deepspace/` | The Deep space ground: CSS and JS for the hero band of a marketing page, plus a demo page |
 | `scripts/build_logos.py` | Generates every logo file from the font and the pin geometry |
 | `index.html`, `llms.txt`, `CNAME` | The public site |
 
