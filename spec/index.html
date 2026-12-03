@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>atLocal Brand System Spec Card</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/icon/atlocal-app-icon-plum.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  /* Official variable font in this repo. Axis is wght 200–800. */
+  @font-face { font-family: "Plus Jakarta Sans"; src: url("/fonts/PlusJakartaSans%5Bwght%5D.ttf") format("truetype"); font-weight: 200 800; font-display: block; }
+</style>
+<link rel="stylesheet" href="/atlocal.css">
+<style>
+  * { box-sizing: border-box; }
+  html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  body { margin: 0; background: var(--al-cloud); color: var(--al-plum); font-family: var(--al-font-sans); font-weight: var(--al-weight-medium); line-height: var(--al-leading-normal); }
+
+  /* Semantic roles for this page (components use these, not --al-* directly) */
+  :root {
+    --ink: var(--al-plum);
+    --ground: var(--al-cloud);
+    --card: var(--al-white);
+    --line: rgb(33 19 79 / 0.1);
+    --line-strong: rgb(33 19 79 / 0.28);
+    --muted: rgb(33 19 79 / 0.72); /* Plum at 72%: 7.9:1 on White */
+  }
+
+  .poster { width: 880px; margin: 0 auto; padding: var(--al-space-10) var(--al-space-6) var(--al-space-10); display: grid; gap: var(--al-space-4); }
+
+  /* Labels: capitals, SemiBold, 0.14em (official) */
+  .cap { font-weight: var(--al-weight-semibold); font-size: var(--al-text-xs); letter-spacing: var(--al-tracking-caps); text-transform: uppercase; line-height: 1.2; }
+
+  /* ---- Header band ---- */
+  .hero { background: var(--al-plum); color: var(--al-white); border-radius: var(--al-radius-lg); padding: var(--al-space-6) var(--al-space-8) var(--al-space-8); box-shadow: var(--al-shadow-md); }
+  .hero-top { display: flex; justify-content: space-between; color: var(--al-coral); }
+  .hero-main { display: flex; align-items: flex-end; justify-content: space-between; margin-top: var(--al-space-8); gap: var(--al-space-6); }
+  .hero-main img { width: 360px; height: auto; display: block; }
+  .hero-tag { margin: 0; font-weight: var(--al-weight-extrabold); font-size: var(--al-text-2xl); line-height: var(--al-leading-tight); letter-spacing: -0.03em; text-align: right; }
+  .hero-tag em { font-style: normal; color: var(--al-coral); }
+
+  /* ---- Section cards ---- */
+  .sec { background: var(--card); border-radius: var(--al-radius-lg); padding: var(--al-space-5) var(--al-space-6) var(--al-space-6); box-shadow: var(--al-shadow-sm); border: 1px solid var(--line); }
+  .sec-head { display: flex; justify-content: space-between; align-items: center; gap: var(--al-space-4); min-height: 24px; margin-bottom: var(--al-space-4); }
+  .sec-head .cap:first-child { color: var(--ink); }
+  .sec-head .meta { display: flex; align-items: center; gap: var(--al-space-3); color: var(--muted); }
+
+  /* Brandmark surfaces */
+  .surfaces { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--al-space-3); }
+  .surface { border-radius: var(--al-radius-md); height: 132px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--al-space-4); border: 1px solid var(--line); }
+  .surface img { width: 168px; height: auto; display: block; }
+  .surface.light { background: var(--al-white); }
+  .surface.dark { background: var(--al-plum); color: var(--al-white); border-color: transparent; }
+  .surface.accent { background: var(--al-royal); color: var(--al-white); border-color: transparent; }
+
+  /* Color system */
+  .ratio { display: flex; height: 16px; border-radius: var(--al-radius-pill); overflow: hidden; border: 1px solid var(--line); gap: 2px; background: rgb(33 19 79 / 0.18); }
+  .ratio span { display: block; height: 100%; }
+  .ratio-legend { display: flex; justify-content: space-between; gap: var(--al-space-2); margin: var(--al-space-3) 0 var(--al-space-5); }
+  .ratio-legend li { list-style: none; display: flex; align-items: center; gap: 8px; font-weight: var(--al-weight-semibold); font-size: var(--al-text-xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); }
+  .ratio-legend { margin-left: 0; padding: 0; }
+  .ratio-legend i { width: 8px; height: 8px; border-radius: 2px; flex: none; border: 1px solid var(--line); }
+  .ratio-legend .pct { color: var(--muted); font-variant-numeric: tabular-nums; letter-spacing: 0; }
+
+  .tokens { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--al-space-3); }
+  .token { border: 1px solid var(--line); border-radius: var(--al-radius-md); overflow: hidden; background: var(--al-white); }
+  .token .sw { height: 64px; border-bottom: 1px solid var(--line); }
+  .token .body { padding: var(--al-space-3) var(--al-space-4) var(--al-space-4); display: grid; gap: 2px; }
+  .token .role { color: var(--muted); }
+  .token .name { display: flex; justify-content: space-between; align-items: baseline; font-weight: var(--al-weight-extrabold); font-size: var(--al-text-lg); letter-spacing: -0.01em; margin-top: 2px; }
+  .token .hex { font-weight: var(--al-weight-semibold); font-size: var(--al-text-sm); font-variant-numeric: tabular-nums; }
+  .token .tok { color: var(--muted); font-size: var(--al-text-xs); font-weight: var(--al-weight-semibold); }
+  .token .chip { margin-top: var(--al-space-2); justify-self: start; font-size: var(--al-text-xs); font-weight: var(--al-weight-semibold); padding: 2px 8px; border-radius: var(--al-radius-sm); border: 1px solid var(--line-strong); }
+
+  /* Type scale */
+  .type-row { display: flex; justify-content: space-between; align-items: center; gap: var(--al-space-4); padding: var(--al-space-3) 0; border-top: 1px solid var(--line); }
+  .type-row:first-of-type { border-top: 0; padding-top: 0; }
+  .type-row .spec { text-align: right; color: var(--muted); font-size: var(--al-text-xs); font-weight: var(--al-weight-semibold); font-variant-numeric: tabular-nums; line-height: 1.5; flex: none; }
+  .t-h1 { font-weight: var(--al-weight-extrabold); font-size: var(--al-text-4xl); line-height: var(--al-leading-tight); letter-spacing: -0.03em; }
+  .t-h2 { font-weight: var(--al-weight-extrabold); font-size: var(--al-text-2xl); line-height: var(--al-leading-tight); letter-spacing: -0.02em; }
+  .t-body { font-weight: var(--al-weight-medium); font-size: var(--al-text-md); line-height: var(--al-leading-normal); }
+  .t-label { font-weight: var(--al-weight-semibold); font-size: var(--al-text-xs); letter-spacing: var(--al-tracking-caps); text-transform: uppercase; }
+
+  /* UI primitives */
+  .btns { display: flex; align-items: flex-start; gap: var(--al-space-6); flex-wrap: wrap; }
+  .btn-slot { height: 56px; display: flex; align-items: center; }
+  .btn { font-family: inherit; border: 0; cursor: default; color: var(--al-white); font-weight: var(--al-weight-semibold); font-size: var(--al-text-md); height: 44px; padding: 0 var(--al-space-6); border-radius: var(--al-radius-md); display: inline-flex; align-items: center; }
+  .btn.royal { background: var(--al-royal); }
+  .btn.plum { background: var(--al-plum); }
+  .btn.ruby { background: var(--al-ruby); font-weight: var(--al-weight-extrabold); font-size: var(--al-text-lg); height: 56px; padding: 0 var(--al-space-8); }
+  .btn-cap { display: grid; gap: var(--al-space-3); justify-items: start; }
+  .btn-cap .cap { color: var(--muted); }
+  .radii { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--al-space-3); margin-top: var(--al-space-6); }
+  .radius { border: 1px solid var(--line); border-radius: var(--al-radius-md); background: var(--al-cloud); padding: var(--al-space-3); display: grid; justify-items: center; gap: 4px; }
+  .radius .box { width: 72px; height: 72px; background: var(--al-white); border-top: 3px solid var(--al-plum); border-left: 3px solid var(--al-plum); }
+  .radius .px { font-weight: var(--al-weight-extrabold); font-size: var(--al-text-md); }
+  .radius .tk { color: var(--muted); font-size: var(--al-text-xs); font-weight: var(--al-weight-semibold); }
+  .chips { display: flex; gap: var(--al-space-3); margin-top: var(--al-space-5); flex-wrap: wrap; }
+  .chip-p { display: inline-flex; align-items: center; height: 32px; padding: 0 var(--al-space-4); border-radius: var(--al-radius-pill); font-size: var(--al-text-sm); font-weight: var(--al-weight-semibold); color: var(--al-plum); background: var(--al-cloud); border: 1px solid var(--line); }
+
+  /* Spacing */
+  .space { display: flex; align-items: flex-end; justify-content: space-between; padding: 0 var(--al-space-2); }
+  .space .step { display: grid; justify-items: center; gap: var(--al-space-2); }
+  .space .blk { background: var(--al-royal); border-radius: 2px; }
+  .space .n { font-weight: var(--al-weight-extrabold); font-size: var(--al-text-md); }
+  .space .tk { color: var(--muted); font-size: var(--al-text-xs); font-weight: var(--al-weight-semibold); }
+
+  /* Brand DNA */
+  .dna { display: grid; gap: var(--al-space-5); }
+  .dna-row { display: grid; grid-template-columns: 104px 1fr 104px; align-items: center; gap: var(--al-space-4); font-weight: var(--al-weight-semibold); font-size: var(--al-text-sm); }
+  .dna-row span:last-child { text-align: right; }
+  .track { height: 4px; background: rgb(33 19 79 / 0.12); border-radius: var(--al-radius-pill); position: relative; }
+  .track .fill { position: absolute; left: 0; top: 0; height: 100%; background: var(--al-royal); border-radius: var(--al-radius-pill); }
+  .knob { position: absolute; top: 50%; width: 16px; height: 16px; margin-left: -8px; transform: translateY(-50%); border-radius: 50%; background: var(--al-royal); box-shadow: 0 0 0 3px var(--al-white), var(--al-shadow-sm); }
+
+  .foot { display: flex; justify-content: space-between; align-items: baseline; padding: var(--al-space-2) var(--al-space-6) 0; }
+  .foot b { font-weight: var(--al-weight-extrabold); font-size: var(--al-text-md); letter-spacing: -0.01em; }
+  .foot .cap { color: var(--muted); }
+</style>
+</head>
+<body>
+<main class="poster">
+
+  <header class="hero">
+    <div class="hero-top"><span class="cap">Brand System</span><span class="cap">brand.atlocal.ai</span></div>
+    <div class="hero-main">
+      <img src="/logo/atlocal-logo-dark.svg" alt="atLocal">
+      <p class="hero-tag">Your <em>Story</em><br>Amplified</p>
+    </div>
+  </header>
+
+  <section class="sec">
+    <div class="sec-head"><span class="cap">Brandmark Surfaces</span><span class="meta"><span class="cap">3 modes</span></span></div>
+    <div class="surfaces">
+      <div class="surface light"><img src="/logo/atlocal-logo-light.svg" alt="atLocal logo, light version"><span class="cap">Light · White / Cloud</span></div>
+      <div class="surface dark"><img src="/logo/atlocal-logo-dark.svg" alt="atLocal logo, dark version"><span class="cap">Dark · Plum</span></div>
+      <div class="surface accent"><img src="/logo/atlocal-logo-white.svg" alt="atLocal logo, one-color white on Royal"><span class="cap">Accent · Royal</span></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="cap">Color System</span><span class="meta"><span class="cap">Ratio 36 · 26 · 18 · 12 · 5 · 3</span></span></div>
+    <div class="ratio" aria-hidden="true">
+      <span style="flex:36;background:var(--al-cloud)"></span>
+      <span style="flex:26;background:var(--al-white)"></span>
+      <span style="flex:18;background:var(--al-plum)"></span>
+      <span style="flex:12;background:var(--al-royal)"></span>
+      <span style="flex:5;background:var(--al-ruby)"></span>
+      <span style="flex:3;background:var(--al-coral)"></span>
+    </div>
+    <ul class="ratio-legend">
+      <li><i style="background:var(--al-cloud)"></i>Cloud <span class="pct">36%</span></li>
+      <li><i style="background:var(--al-white)"></i>White <span class="pct">26%</span></li>
+      <li><i style="background:var(--al-plum)"></i>Plum <span class="pct">18%</span></li>
+      <li><i style="background:var(--al-royal)"></i>Royal <span class="pct">12%</span></li>
+      <li><i style="background:var(--al-ruby)"></i>Ruby <span class="pct">5%</span></li>
+      <li><i style="background:var(--al-coral)"></i>Coral <span class="pct">3%</span></li>
+    </ul>
+    <div class="tokens">
+      <div class="token"><div class="sw" style="background:var(--al-plum)"></div><div class="body"><span class="cap role">Dark ground · Text</span><span class="name">Plum <span class="hex">#21134F</span></span><span class="tok">--al-plum</span><span class="chip">16.5:1 white on Plum</span></div></div>
+      <div class="token"><div class="sw" style="background:var(--al-royal)"></div><div class="body"><span class="cap role">Buttons · Links · Focus</span><span class="name">Royal <span class="hex">#3B20AB</span></span><span class="tok">--al-royal</span><span class="chip">10.6:1 white on Royal</span></div></div>
+      <div class="token"><div class="sw" style="background:var(--al-ruby)"></div><div class="body"><span class="cap role">Logo · Accent · Signature</span><span class="name">Ruby <span class="hex">#E14565</span></span><span class="tok">--al-ruby</span><span class="chip">4.0:1 · large bold only</span></div></div>
+      <div class="token"><div class="sw" style="background:var(--al-coral)"></div><div class="body"><span class="cap role">Accent on Plum only</span><span class="name">Coral <span class="hex">#FF7D80</span></span><span class="tok">--al-coral</span><span class="chip">6.7:1 Coral on Plum</span></div></div>
+      <div class="token"><div class="sw" style="background:var(--al-cloud)"></div><div class="body"><span class="cap role">Light ground</span><span class="name">Cloud <span class="hex">#F4F1FB</span></span><span class="tok">--al-cloud</span><span class="chip">Canvas 36%</span></div></div>
+      <div class="token"><div class="sw" style="background:var(--al-white)"></div><div class="body"><span class="cap role">Light ground</span><span class="name">White <span class="hex">#FFFFFF</span></span><span class="tok">--al-white</span><span class="chip">Cards 26%</span></div></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="cap">Type Scale</span><span class="meta"><span class="cap">Plus Jakarta Sans · Web scale</span></span></div>
+    <div class="type-row"><span class="t-h1">Display H1</span><span class="spec">48px / 800<br>lh 1.15</span></div>
+    <div class="type-row"><span class="t-h2">Section Heading</span><span class="spec">28px / 800<br>lh 1.15</span></div>
+    <div class="type-row"><span class="t-body">Body copy, set in Plus Jakarta Sans Medium</span><span class="spec">16px / 500<br>lh 1.5</span></div>
+    <div class="type-row"><span class="t-label">Label · Market code · DFW</span><span class="spec">12px / 600<br>caps +0.14em</span></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="cap">UI Primitives</span><span class="meta"><span class="cap">Radius &amp; controls</span></span></div>
+    <div class="btns">
+      <div class="btn-cap"><span class="btn-slot"><span class="btn royal">Primary</span></span><span class="cap">Royal</span></div>
+      <div class="btn-cap"><span class="btn-slot"><span class="btn plum">Hover</span></span><span class="cap">Plum on hover</span></div>
+      <div class="btn-cap"><span class="btn-slot"><span class="btn ruby">Signature</span></span><span class="cap">Ruby · one per page</span></div>
+    </div>
+    <div class="radii">
+      <div class="radius"><div class="box" style="border-top-left-radius:var(--al-radius-sm)"></div><span class="px">4px</span><span class="tk">Tag · radius-sm</span></div>
+      <div class="radius"><div class="box" style="border-top-left-radius:var(--al-radius-md)"></div><span class="px">8px</span><span class="tk">Button · radius-md</span></div>
+      <div class="radius"><div class="box" style="border-top-left-radius:var(--al-radius-lg)"></div><span class="px">16px</span><span class="tk">Card · radius-lg</span></div>
+      <div class="radius"><div class="box" style="border-top-left-radius:var(--al-radius-pill)"></div><span class="px">999px</span><span class="tk">Pill · radius-pill</span></div>
+    </div>
+    <div class="chips">
+      <span class="chip-p">Local-First</span>
+      <span class="chip-p">Calm &amp; Clear</span>
+      <span class="chip-p">Human Craft</span>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="cap">Spacing Scale</span><span class="meta"><span class="cap">Base 4px</span></span></div>
+    <div class="space">
+      <div class="step"><div class="blk" style="width:4px;height:4px"></div><span class="n">4</span><span class="tk">space-1</span></div>
+      <div class="step"><div class="blk" style="width:8px;height:8px"></div><span class="n">8</span><span class="tk">space-2</span></div>
+      <div class="step"><div class="blk" style="width:16px;height:16px"></div><span class="n">16</span><span class="tk">space-4</span></div>
+      <div class="step"><div class="blk" style="width:24px;height:24px"></div><span class="n">24</span><span class="tk">space-6</span></div>
+      <div class="step"><div class="blk" style="width:32px;height:32px"></div><span class="n">32</span><span class="tk">space-8</span></div>
+      <div class="step"><div class="blk" style="width:48px;height:48px;border-radius:4px"></div><span class="n">48</span><span class="tk">space-12</span></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="cap">Brand DNA</span><span class="meta"><span class="cap">Visual profile</span></span></div>
+    <div class="dna">
+      <div class="dna-row"><span>Quiet</span><div class="track"><span class="fill" style="width:35%"></span><i class="knob" style="left:35%"></i></div><span>Loud</span></div>
+      <div class="dna-row"><span>Corporate</span><div class="track"><span class="fill" style="width:78%"></span><i class="knob" style="left:78%"></i></div><span>Human</span></div>
+      <div class="dna-row"><span>Dark</span><div class="track"><span class="fill" style="width:75%"></span><i class="knob" style="left:75%"></i></div><span>Light</span></div>
+      <div class="dna-row"><span>Soft</span><div class="track"><span class="fill" style="width:45%"></span><i class="knob" style="left:45%"></i></div><span>Sharp</span></div>
+    </div>
+  </section>
+
+  <footer class="foot"><b>Your Story Amplified</b><span class="cap">brand.atlocal.ai</span></footer>
+</main>
+</body>
+</html>
